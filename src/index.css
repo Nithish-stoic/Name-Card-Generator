@@ -1,0 +1,242 @@
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif; 
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #455e85; 
+  color: #333;
+  line-height: 1.6;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; 
+  min-height: 100vh;
+  padding: 20px; 
+  box-sizing: border-box; 
+}
+
+
+.app-container {
+  background-color: #113a52;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  max-width: 900px; 
+  width: 100%;
+  text-align: center;
+  margin-top: 20px; 
+  margin-bottom: 20px;
+}
+
+.app-container h1 {
+  color: #d3d7db;
+  margin-bottom: 30px;
+  font-size: 2.5em;
+  font-weight: 700;
+}
+
+
+.name-card-form {
+  background-color: #f9f9f9;
+  padding: 25px;
+  border-radius: 10px;
+  border: 1px solid #e0e0e0;
+  margin-bottom: 30px;
+  text-align: left;
+}
+
+.name-card-form h2 {
+  color: #34495e;
+  margin-top: 0;
+  margin-bottom: 20px;
+  font-size: 1.8em;
+  text-align: center;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #0e0d0d;
+}
+
+.form-group input[type="text"],
+.form-group input[type="color"] {
+  width: calc(100% - 20px); 
+  padding: 12px 10px;
+  border: 1px solid #181818;
+  border-radius: 8px;
+  font-size: 1em;
+  box-sizing: border-box; 
+  transition: border-color 0.3s ease;
+}
+
+.form-group input[type="text"]:focus,
+.form-group input[type="color"]:focus {
+  border-color: #007bff;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+}
+
+.form-group input[type="color"] {
+  height: 45px; 
+  padding: 5px; 
+}
+
+
+.add-card-button {
+  background-color: #28a745; 
+  color: white;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1em;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 10px;
+}
+
+.add-card-button:hover {
+  background-color: #218838;
+  transform: translateY(-2px);
+}
+
+.add-card-button:active {
+  transform: translateY(0);
+}
+
+.print-button {
+  background-color: #007bff; 
+  color: white;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1em;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  margin-top: 20px;
+  margin-bottom: 30px;
+}
+
+.print-button:hover {
+  background-color: #0056b3;
+  transform: translateY(-2px);
+}
+
+.print-button:active {
+  transform: translateY(0);
+}
+
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
+  gap: 25px; 
+  justify-content: center;
+  margin-top: 20px;
+}
+
+
+.name-card {
+  background-color: #dce6ad; 
+  color: #333;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 150px; 
+}
+
+.name-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+.card-name {
+  font-size: 2em;
+  font-weight: 700;
+  margin-bottom: 8px;
+  word-break: break-word; 
+}
+
+.card-role {
+  font-size: 1.2em;
+  color: #555;
+  word-break: break-word; 
+}
+
+@media (max-width: 768px) {
+  .app-container {
+    padding: 20px;
+  }
+
+  .app-container h1 {
+    font-size: 2em;
+  }
+
+  .name-card-form h2 {
+    font-size: 1.5em;
+  }
+
+  .cards-container {
+    grid-template-columns: 1fr; 
+  }
+
+  .add-card-button,
+  .print-button {
+    padding: 10px 20px;
+    font-size: 1em;
+  }
+}
+
+@media print {
+  body {
+    background-color: #fff; 
+    color: #000;
+    -webkit-print-color-adjust: exact; 
+    print-color-adjust: exact;
+  }
+
+  .app-container {
+    box-shadow: none; 
+    border: none;
+    padding: 0;
+    margin: 0;
+    max-width: none;
+    width: auto;
+  }
+
+  .name-card-form,
+  .print-button,
+  h1 {
+    display: none;
+  }
+
+  .cards-container {
+    display: block; 
+    page-break-after: always; 
+    gap: 0; 
+  }
+
+  .name-card {
+    page-break-inside: avoid; 
+    margin: 15px auto; 
+    width: 280px; 
+    height: 150px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.2); 
+    border: 1px solid #eee;
+  }
+
+  .card-name, .card-role {
+    color: #000 !important; 
+  }
+}
